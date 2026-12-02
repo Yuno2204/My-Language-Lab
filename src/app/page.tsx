@@ -1,8 +1,11 @@
+import Link from "next/link";
 import {
+  ArrowRight,
   BookOpen,
   Briefcase,
   FolderHeart,
   Languages,
+  LogIn,
   ShieldCheck,
   Video,
 } from "lucide-react";
@@ -65,27 +68,40 @@ export default function HomePage() {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Bước 1.1 Sẵn sàng
-          </span>
+          <Link
+            href="/login"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 sm:text-sm"
+          >
+            <LogIn className="h-4 w-4" />
+            Đăng nhập
+          </Link>
         </div>
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-            Giai đoạn 1 · Nền móng dự án
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Khung ứng dụng Next.js đã khởi tạo thành công
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Riêng tư · Whitelist tối đa 5 tài khoản
+          </span>
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Biến mọi tài liệu thực tế thành bài học của riêng bạn
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-            Hệ thống đã sẵn sàng với Next.js App Router, TypeScript, Tailwind CSS
-            và bộ kiểu dữ liệu chuẩn cho cả Tiếng Trung (Pinyin) lẫn Tiếng Anh
-            (IPA). Bước tiếp theo chúng ta sẽ kết nối Supabase để bật đăng nhập
-            Whitelist 5 tài khoản.
+            Kết hợp học Tiếng Trung (Pinyin) và Tiếng Anh (IPA) từ video
+            RedNote/Bilibili/YouTube, giáo trình HSK và tài liệu SOP công việc
+            trong một kho từ vựng liên kết đa nguồn.
           </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-slate-800"
+            >
+              Vào không gian học tập
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </section>
 
         <section className="mt-8 grid gap-4 sm:grid-cols-2">

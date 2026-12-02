@@ -546,5 +546,22 @@ CREATE POLICY "storage_own_objects_delete" ON storage.objects
 -- 10. THÊM EMAIL ADMIN ĐẦU TIÊN VÀO WHITELIST (BẮT BUỘC ĐỔI THÀNH EMAIL CỦA BẠN)
 -- ----------------------------------------------------------------------------
 INSERT INTO public.allowed_emails (email, role, note)
-VALUES ('email_admin_cua_ban@gmail.com', 'admin', 'Tài khoản quản trị chính')
+VALUES ('adbemnwy@gmail.com', 'admin', 'Tài khoản quản trị chính')
 ON CONFLICT (email) DO NOTHING;
+
+-- ----------------------------------------------------------------------------
+-- 11. CẤP QUYỀN API CHO AUTHENTICATED & SERVICE_ROLE (BẮT BUỘC VỚI SUPABASE MỚI)
+-- ----------------------------------------------------------------------------
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO service_role;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO authenticated;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO authenticated;
