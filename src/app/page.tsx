@@ -1,68 +1,126 @@
-import Image from "next/image";
+import {
+  BookOpen,
+  Briefcase,
+  FolderHeart,
+  Languages,
+  ShieldCheck,
+  Video,
+} from "lucide-react";
 
-export default function Home() {
+const SECTIONS = [
+  {
+    title: "Video Learning",
+    subtitle: "RedNote · Bilibili · YouTube",
+    description:
+      "Học qua video thực tế với phụ đề tương tác, bấm câu phát chuẩn mốc thời gian.",
+    icon: Video,
+    badge: "Giai đoạn 2",
+    accent: "bg-rose-50 text-rose-600 border-rose-200",
+  },
+  {
+    title: "HSK & Exam Prep",
+    subtitle: "Giáo trình HSK · Sách Tinh Giản · Đề thi",
+    description:
+      "Quản lý bài học theo cấp độ HSK, bóc tách từ vựng và ngữ pháp trọng tâm.",
+    icon: BookOpen,
+    badge: "Giai đoạn 1",
+    accent: "bg-emerald-50 text-emerald-600 border-emerald-200",
+  },
+  {
+    title: "Work Chinese",
+    subtitle: "SOP · Quy trình · Tài liệu nội bộ",
+    description:
+      "Không gian tách biệt có cờ bảo mật chặn gửi tài liệu mật lên AI bên ngoài.",
+    icon: Briefcase,
+    badge: "Bảo mật cao",
+    accent: "bg-amber-50 text-amber-700 border-amber-200",
+  },
+  {
+    title: "Personal Library",
+    subtitle: "Kho Từ Vựng Trung Tâm · Sổ tay cá nhân",
+    description:
+      "Gom mọi từ vựng Tiếng Trung & Tiếng Anh về 1 kho duy nhất liên kết đa nguồn.",
+    icon: FolderHeart,
+    badge: "Giai đoạn 1",
+    accent: "bg-indigo-50 text-indigo-600 border-indigo-200",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <header className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm">
+              <Languages className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="text-lg font-bold tracking-tight text-slate-900">
+                My Language Lab
+              </h1>
+              <p className="text-xs text-slate-500">
+                Tiếng Trung trọng tâm · Hỗ trợ Tiếng Anh
+              </p>
+            </div>
+          </div>
+
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Bước 1.1 Sẵn sàng
+          </span>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+            Giai đoạn 1 · Nền móng dự án
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Khung ứng dụng Next.js đã khởi tạo thành công
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
+            Hệ thống đã sẵn sàng với Next.js App Router, TypeScript, Tailwind CSS
+            và bộ kiểu dữ liệu chuẩn cho cả Tiếng Trung (Pinyin) lẫn Tiếng Anh
+            (IPA). Bước tiếp theo chúng ta sẽ kết nối Supabase để bật đăng nhập
+            Whitelist 5 tài khoản.
+          </p>
+        </section>
+
+        <section className="mt-8 grid gap-4 sm:grid-cols-2">
+          {SECTIONS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${item.accent}`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-slate-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs font-medium text-slate-500">
+                    {item.subtitle}
+                  </p>
+                  <p className="mt-2.5 text-sm leading-6 text-slate-600">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </section>
       </main>
     </div>
   );
